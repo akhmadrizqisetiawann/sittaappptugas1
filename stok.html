@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SITTA — Informasi Stok Bahan Ajar</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="stok">
+
+  <!-- ════ NAVBAR ════ -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-brand">
+        <div class="navbar-logo-block">
+          <div class="navbar-logo-text">SITTA</div>
+          <div class="navbar-logo-sub">Universitas Terbuka</div>
+        </div>
+      </div>
+
+      <ul class="navbar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="stok.html" class="active">Informasi Bahan Ajar</a></li>
+        <li><a href="tracking.html">Tracking Pengiriman</a></li>
+        <li class="dropdown">
+          <a href="#">Laporan ▾</a>
+          <div class="dropdown-menu">
+            <a href="#" onclick="showDevNotification()">Monitoring Progress DO Bahan Ajar</a>
+            <a href="#" onclick="showDevNotification()">Rekap Bahan Ajar</a>
+          </div>
+        </li>
+        <li><a href="#" onclick="showDevNotification()">Histori Transaksi</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <div>
+          <div class="nav-user-name" id="nav-user-name">—</div>
+          <div class="nav-user-role" id="nav-user-role">—</div>
+        </div>
+        <button class="btn-logout" onclick="logout()">Keluar</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════ CONTENT ════ -->
+  <div class="page-wrapper">
+    <div class="container">
+
+      <div class="page-header">
+        <h1>Informasi Bahan Ajar</h1>
+        <p>Peragaan data stok bahan ajar di seluruh lokasi UPBJJ-UT</p>
+      </div>
+
+      <div class="section" style="padding-top:0">
+
+        <!-- Stats -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">Total Stok</div>
+            <div class="stat-value" id="stok-stat-total">—</div>
+            <div class="stat-change">📦 Eksemplar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Jumlah Judul</div>
+            <div class="stat-value" id="stok-stat-judul">—</div>
+            <div class="stat-change">📚 BMP</div>
+          </div>
+        </div>
+
+        <!-- Add Stock Form (Admin Only) -->
+        <div class="add-stock-section" id="add-stock-section" style="display:none">
+          <h3>➕ Tambah Bahan Ajar Baru</h3>
+          <form id="add-stok-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="add-kodeLokasi">Kode Lokasi</label>
+                <input type="text" id="add-kodeLokasi" class="form-control" placeholder="Contoh: 0JKT01" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="add-kodeBarang">Kode Barang</label>
+                <input type="text" id="add-kodeBarang" class="form-control" placeholder="Contoh: EKMA4101" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="add-namaBarang">Nama Bahan Ajar</label>
+              <input type="text" id="add-namaBarang" class="form-control" placeholder="Judul lengkap bahan ajar" />
+            </div>
+            <div class="form-row form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="add-jenisBarang">Jenis Barang</label>
+                <select id="add-jenisBarang" class="form-control">
+                  <option value="BMP">BMP</option>
+                  <option value="Suplemen">Suplemen</option>
+                  <option value="Modul">Modul</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="add-edisi">Edisi</label>
+                <input type="text" id="add-edisi" class="form-control" placeholder="1, 2, 3, ..." />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="add-stok">Jumlah Stok</label>
+                <input type="number" id="add-stok" class="form-control" placeholder="0" min="0" />
+              </div>
+            </div>
+            <div style="display:flex;gap:10px">
+              <button type="submit" class="btn btn-primary">Tambah ke Daftar</button>
+              <button type="reset" class="btn btn-secondary">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Table/Grid Header -->
+        <div class="flex-between mb-16">
+          <div class="flex gap-8" style="align-items:center">
+            <h3 style="font-size:1rem;font-weight:600">Daftar Bahan Ajar</h3>
+            <span id="stok-count-badge" class="badge badge-muted"></span>
+          </div>
+          <div class="flex gap-8 flex-center">
+            <!-- Search -->
+            <div class="input-icon-wrap" style="width:220px">
+              <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="stok-search" class="form-control" placeholder="Cari bahan ajar..." style="padding-left:36px;height:38px;font-size:0.84rem" />
+            </div>
+            <!-- View Toggle -->
+            <div class="view-toggle">
+              <button class="view-btn" data-view="table" title="Tampilan Tabel">
+                ☰
+              </button>
+              <button class="view-btn active" data-view="grid" title="Tampilan Grid">
+                ⊞
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLE VIEW -->
+        <div id="stok-table-view" class="card" style="padding:0;overflow:hidden;display:none">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Kode Lokasi</th>
+                  <th>Kode Barang</th>
+                  <th>Nama Bahan Ajar</th>
+                  <th>Jenis</th>
+                  <th>Edisi</th>
+                  <th>Stok</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="stok-table-body">
+                <tr><td colspan="9" style="text-align:center;color:var(--color-text-muted);padding:32px">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- GRID VIEW (default) -->
+        <div id="stok-grid-view" class="stock-grid" style="grid:block">
+          <!-- Cards rendered by JS -->
+          <div id="stok-grid-body" class="stock-grid" style="display:contents"></div>
+        </div>
+
+      </div><!-- /section -->
+    </div><!-- /container -->
+  </div><!-- /page-wrapper -->
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

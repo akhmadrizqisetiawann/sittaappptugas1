@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SITTA — Tracking Pengiriman</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="tracking">
+
+  <!-- ════ NAVBAR ════ -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-brand">
+        <div class="navbar-logo-block">
+          <div class="navbar-logo-text">SITTA</div>
+          <div class="navbar-logo-sub">Universitas Terbuka</div>
+        </div>
+      </div>
+
+      <ul class="navbar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="stok.html">Informasi Bahan Ajar</a></li>
+        <li><a href="tracking.html" class="active">Tracking Pengiriman</a></li>
+        <li class="dropdown">
+          <a href="#">Laporan ▾</a>
+          <div class="dropdown-menu">
+            <a href="#" onclick="showDevNotification()">Monitoring Progress DO Bahan Ajar</a>
+            <a href="#" onclick="showDevNotification()">Rekap Bahan Ajar</a>
+          </div>
+        </li>
+        <li><a href="#" onclick="showDevNotification()">Histori Transaksi</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <div>
+          <div class="nav-user-name" id="nav-user-name">—</div>
+          <div class="nav-user-role" id="nav-user-role">—</div>
+        </div>
+        <button class="btn-logout" onclick="logout()">Keluar</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════ CONTENT ════ -->
+  <div class="page-wrapper">
+    <div class="container">
+
+      <div class="page-header">
+        <h1>Tracking Pengiriman</h1>
+        <p>Lacak status pengiriman bahan ajar berdasarkan Nomor Delivery Order</p>
+      </div>
+
+      <div class="section" style="padding-top:0">
+
+        <!-- Search Card -->
+        <div class="card mb-24">
+          <h3 style="font-size:0.95rem;font-weight:600;margin-bottom:16px">Cari Status Pengiriman</h3>
+
+          <div id="tracking-alert" class="alert alert-error alert-hidden"></div>
+
+          <form id="tracking-form" novalidate>
+            <div style="display:flex;gap:12px;align-items:flex-end">
+              <div class="form-group" style="flex:1;margin-bottom:0">
+                <label class="form-label" for="no-do">Nomor Delivery Order (DO)</label>
+                <div class="input-icon-wrap">
+                  <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                  <input type="text" id="no-do" class="form-control" placeholder="Contoh: 2023001234" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-bottom:0;height:44px">Cari</button>
+            </div>
+          </form>
+
+          <!-- Demo DO hints -->
+          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <span style="font-size:0.78rem;color:var(--color-text-muted);">Coba nomor DO:</span>
+            <button class="btn btn-secondary btn-sm try-do" data-do="2023001234">2023001234</button>
+            <button class="btn btn-secondary btn-sm try-do" data-do="2023005678">2023005678</button>
+          </div>
+        </div>
+
+        <!-- Tracking Result -->
+        <div id="tracking-result" class="tracking-result">
+          <div class="card">
+
+            <!-- Header -->
+            <div class="tracking-header">
+              <div>
+                <p style="font-size:0.78rem;color:var(--color-text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">Penerima</p>
+                <h2 id="tr-nama" style="font-family:var(--font-display);font-size:1.4rem;font-weight:400">—</h2>
+                <p id="tr-noDO" style="font-size:0.84rem;color:var(--color-text-secondary);margin-top:2px">—</p>
+              </div>
+              <div style="text-align:right">
+                <span id="tr-status-badge" class="badge badge-warning">—</span>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-section">
+              <div class="progress-label">Status Pengiriman</div>
+              <div class="progress-track">
+                <div id="tr-progress-fill" class="progress-fill dalam-perjalanan"></div>
+              </div>
+              <div class="progress-steps">
+                <span class="progress-step">Diterima</span>
+                <span class="progress-step">Diproses</span>
+                <span class="progress-step">Dalam Perjalanan</span>
+                <span class="progress-step">Terkirim</span>
+              </div>
+            </div>
+
+            <!-- Info Grid -->
+            <div class="tracking-info-grid">
+              <div class="info-item">
+                <div class="info-label">Ekspedisi</div>
+                <div class="info-value" id="tr-ekspedisi">—</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">Tanggal Kirim</div>
+                <div class="info-value" id="tr-tanggal">—</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">Kode Paket</div>
+                <div class="info-value" id="tr-paket">—</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">Total Pembayaran</div>
+                <div class="info-value" id="tr-total">—</div>
+              </div>
+            </div>
+
+            <!-- Timeline -->
+            <div>
+              <h4 style="font-size:0.9rem;font-weight:600;margin-bottom:16px;color:var(--color-text-secondary)">
+                🗺️ Perjalanan Paket
+              </h4>
+              <ul class="timeline" id="tr-timeline"></ul>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /section -->
+    </div><!-- /container -->
+  </div><!-- /page-wrapper -->
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SITTA — Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+</head>
+<body data-page="login">
+
+  <!-- ════ LOGIN PAGE ════ -->
+  <main class="login-page">
+    <div class="login-card">
+
+      <!-- Logo -->
+      <div class="login-logo">
+        <div class="brand">SITTA</div>
+        <div class="brand-sub">Universitas Terbuka</div>
+      </div>
+
+      <h2 class="login-heading">Selamat Datang</h2>
+      <p class="login-sub">Masuk ke Sistem Informasi Tiras &amp; Transaksi Bahan Ajar</p>
+
+      <!-- Alert -->
+      <div id="login-alert" class="alert alert-error alert-hidden"></div>
+
+      <!-- Form -->
+      <!-- Form -->
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="login-email">Alamat Email</label>
+        <div class="input-icon-wrap">
+          <!-- Mengganti SVG dengan Iconscout Unicons -->
+          <i class="uil uil-envelope icon"></i>
+          <input type="email" id="login-email" class="form-control" placeholder="nama@ut.ac.id" autocomplete="email" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <div class="input-icon-wrap">
+          <!-- Mengganti SVG dengan Iconscout Unicons -->
+          <i class="uil uil-lock icon"></i>
+          <input type="password" id="login-password" class="form-control" placeholder="Password Anda" autocomplete="current-password" required />
+        </div>
+      </div>
+
+      <span class="forgot-link" id="btn-lupa-password">Lupa password?</span>
+
+      <button type="submit" class="btn btn-primary btn-full">Masuk</button>
+    </form>
+
+      <hr class="divider" />
+
+      <div class="login-footer">
+        Belum punya akun?
+        <a href="#" id="btn-daftar">Daftar sekarang</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ════ MODAL: Lupa Password ════ -->
+  <div class="modal-overlay" id="modal-lupa-password">
+    <div class="modal-box">
+      <button class="modal-close-btn">×</button>
+      <h3 class="modal-title">Lupa Password</h3>
+      <p class="modal-sub">Masukkan email Anda dan kami akan mengirimkan tautan reset password.</p>
+      <form id="form-lupa-password" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="fp-email">Email Terdaftar</label>
+          <input type="email" id="fp-email" class="form-control" placeholder="nama@ut.ac.id" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Kirim Tautan Reset</button>
+        <button type="button" class="btn btn-secondary btn-full mt-8 modal-close-btn" style="position:static;float:none;font-size:0.9rem">Batal</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ════ MODAL: Daftar ════ -->
+  <div class="modal-overlay" id="modal-daftar">
+    <div class="modal-box">
+      <button class="modal-close-btn">×</button>
+      <h3 class="modal-title">Daftar Akun</h3>
+      <p class="modal-sub">Isi form berikut untuk mengajukan permintaan akses SITTA kepada administrator.</p>
+      <form id="form-daftar" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="reg-nama">Nama Lengkap</label>
+          <input type="text" id="reg-nama" class="form-control" placeholder="Nama lengkap Anda" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email Institusi</label>
+          <input type="email" id="reg-email" class="form-control" placeholder="nama@ut.ac.id" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-unit">Unit / UPBJJ</label>
+          <input type="text" id="reg-unit" class="form-control" placeholder="Contoh: UPBJJ Jakarta" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-role">Peran</label>
+          <select id="reg-role" class="form-control">
+            <option value="">-- Pilih Peran --</option>
+            <option>UPBJJ-UT</option>
+            <option>Puslaba</option>
+            <option>Fakultas</option>
+            <option>Administrator</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Kirim Permintaan</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SITTA — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="dashboard">
+
+  <!-- ════ NAVBAR ════ -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-brand">
+        <div class="navbar-logo-block">
+          <div class="navbar-logo-text">SITTA</div>
+          <div class="navbar-logo-sub">Universitas Terbuka</div>
+        </div>
+      </div>
+
+      <ul class="navbar-nav">
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="stok.html">Informasi Bahan Ajar</a></li>
+        <li><a href="tracking.html">Tracking Pengiriman</a></li>
+        <li class="dropdown">
+          <a href="#">Laporan ▾</a>
+          <div class="dropdown-menu">
+            <a href="#" onclick="showDevNotification()">Monitoring Progress DO Bahan Ajar</a>
+            <a href="#" onclick="showDevNotification()">Rekap Bahan Ajar</a>
+          </div>
+        </li>
+        <li><a href="#" onclick="showDevNotification()">Histori Transaksi</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <div>
+          <div class="nav-user-name" id="nav-user-name">—</div>
+          <div class="nav-user-role" id="nav-user-role">—</div>
+        </div>
+        <button class="btn-logout" onclick="logout()">Keluar</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════ CONTENT ════ -->
+  <div class="page-wrapper">
+    <div class="container">
+
+      <!-- Greeting Banner -->
+      <div class="section">
+        <div class="greeting-banner">
+          <div class="greeting-time" id="greeting-period">Pagi</div>
+          <div class="greeting-title" id="greeting-text">Selamat Datang! 🌤️</div>
+          <div class="greeting-sub">Sistem Informasi Tiras &amp; Transaksi Bahan Ajar — Universitas Terbuka</div>
+          <div class="greeting-role" id="nav-user-role-banner">—</div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">Total Stok</div>
+            <div class="stat-value" id="stat-total-stok">—</div>
+            <div class="stat-change">📦 Seluruh eksemplar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Judul Bahan Ajar</div>
+            <div class="stat-value" id="stat-total-judul">—</div>
+            <div class="stat-change">📚 BMP tersedia</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Delivery Order</div>
+            <div class="stat-value" id="stat-total-do">—</div>
+            <div class="stat-change">🚚 Total DO terdaftar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Status Sistem</div>
+            <div class="stat-value" style="font-size:1.3rem;color:var(--color-success)">Aktif ✓</div>
+            <div class="stat-change">Semua layanan normal</div>
+          </div>
+        </div>
+
+        <!-- Menu Grid -->
+        <h2 style="font-size:1rem;font-weight:600;margin-bottom:16px;color:var(--color-text-secondary)">Menu Utama</h2>
+        <div class="menu-grid">
+
+          <a href="stok.html" class="menu-card">
+            <div class="menu-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="menu-title">Informasi Bahan Ajar</div>
+              <div class="menu-desc">Lihat dan kelola stok bahan ajar BMP di seluruh UPBJJ</div>
+            </div>
+          </a>
+
+          <a href="tracking.html" class="menu-card">
+            <div class="menu-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <div class="menu-title">Tracking Pengiriman</div>
+              <div class="menu-desc">Lacak status pengiriman bahan ajar berdasarkan nomor DO</div>
+            </div>
+          </a>
+
+          <a href="#" class="menu-card" onclick="showDevNotification()">
+            <div class="menu-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <div>
+              <div class="menu-title">Monitoring Progress DO</div>
+              <div class="menu-desc">Pantau progres Delivery Order bahan ajar secara real-time</div>
+            </div>
+          </a>
+
+          <a href="#" class="menu-card" onclick="showDevNotification()">
+            <div class="menu-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/><line x1="15" y1="9" x2="15" y2="21"/>
+              </svg>
+            </div>
+            <div>
+              <div class="menu-title">Rekap Bahan Ajar</div>
+              <div class="menu-desc">Laporan rekapitulasi bahan ajar per periode dan per UPBJJ</div>
+            </div>
+          </a>
+
+          <a href="#" class="menu-card" onclick="showDevNotification()">
+            <div class="menu-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </div>
+            <div>
+              <div class="menu-title">Histori Transaksi</div>
+              <div class="menu-desc">Riwayat seluruh transaksi pemesanan dan pengiriman bahan ajar</div>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Recent Stock Grid -->
+        <div class="card mt-24">
+          <div class="flex-between mb-16">
+            <h3 style="font-size:1rem;font-weight:600;">Bahan Ajar Terkini</h3>
+            <a href="stok.html" class="btn btn-secondary btn-sm">Lihat Semua</a>
+          </div>
+          <div id="dashboard-recent-grid" class="stock-grid" style="grid-template-columns: repeat(auto-fill, minmax(4fr, 1fr)); gap: 16px;">
+            <!-- Recent items rendered by JS -->
+          </div>
+        </div>
+
+      </div><!-- /section -->
+    </div><!-- /container -->
+  </div><!-- /page-wrapper -->
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
